@@ -2,9 +2,14 @@ import 'package:ai39c/view/dashboard/dashboard_screen.dart';
 import 'package:ai39c/view/profile/card_screen.dart';
 import 'package:ai39c/view/authentication/login_screen.dart';
 import 'package:ai39c/view/profile/profile_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+import 'firebase_options.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -16,9 +21,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        appBarTheme: AppBarThemeData(
-          backgroundColor: Colors.white
-        )
+        appBarTheme: AppBarThemeData(backgroundColor: Colors.white),
       ),
       home: DashboardScreen(),
     );

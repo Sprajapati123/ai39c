@@ -62,4 +62,18 @@ class UserViewModel extends ChangeNotifier {
       setLoading(false);
     }
   }
+
+  Future<bool> forgetPassword(String email) async {
+    setLoading(true);
+    setError(null);
+    try {
+      await _userRepo.forgetPassword(email);
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
 }

@@ -4,8 +4,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class UserRepoImpl implements UserRepo {
-
-
   final auth = FirebaseAuth.instance;
   final firestore = FirebaseFirestore.instance;
 
@@ -22,9 +20,12 @@ class UserRepoImpl implements UserRepo {
   }
 
   @override
-  Future<void> forgetPassword(String email) {
-    // TODO: implement forgetPassword
-    throw UnimplementedError();
+  Future<void> forgetPassword(String email) async {
+    return
+      await
+      auth.
+      sendPasswordResetEmail
+        (email: email);
   }
 
   @override
@@ -42,20 +43,24 @@ class UserRepoImpl implements UserRepo {
   @override
   Future<String> login(String email, String password) async {
     final user = await auth.signInWithEmailAndPassword(
-        email: email, password: password);
+      email: email,
+      password: password,
+    );
     final userId = user.user?.uid;
-    if(userId == null){
+    if (userId == null) {
       throw Exception("unable to login");
     }
     return userId;
   }
 
   @override
-  Future<String> register(String email, String password) async{
+  Future<String> register(String email, String password) async {
     final user = await auth.createUserWithEmailAndPassword(
-        email: email, password: password);
+      email: email,
+      password: password,
+    );
     final userId = user.user?.uid;
-    if(userId == null){
+    if (userId == null) {
       throw Exception("unable to register");
     }
     return userId;

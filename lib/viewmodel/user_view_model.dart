@@ -1,0 +1,65 @@
+import 'package:ai39c/repository/user_repo.dart';
+import 'package:flutter/material.dart';
+
+class UserViewModel extends ChangeNotifier {
+  final UserRepo _userRepo;
+
+  UserViewModel({required UserRepo userRepo}) : _userRepo = userRepo;
+
+  bool _loading = false;
+
+  bool get loading => _loading;
+
+  setLoading(bool value) {
+    _loading = value;
+    notifyListeners();
+  }
+
+  String? _error = "";
+
+  String? get error => _error;
+
+  setError(String? value) {
+    _error = value;
+    notifyListeners();
+  }
+
+  String? _userId = "";
+
+  String? get userId => _userId;
+
+  setUserId(String? value) {
+    _userId = value;
+    notifyListeners();
+  }
+
+  Future<bool> login(String email, String password) async {
+    setLoading(true);
+    setError(null);
+    try {
+      final uid = await _userRepo.login(email, password);
+      setUserId(uid);
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<bool> register(String email, String password) async {
+    setLoading(true);
+    setError(null);
+    try {
+      final uid = await _userRepo.register(email, password);
+      setUserId(uid);
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+}

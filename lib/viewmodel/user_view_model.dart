@@ -1,3 +1,4 @@
+import 'package:ai39c/model/user_model.dart';
 import 'package:ai39c/repository/user_repo.dart';
 import 'package:flutter/material.dart';
 
@@ -76,4 +77,61 @@ class UserViewModel extends ChangeNotifier {
       setLoading(false);
     }
   }
+
+  Future<bool> signOut() async {
+    setLoading(true);
+    setError(null);
+    try {
+      await _userRepo.signOut();
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<bool> addUser(String id, UserModel model) async {
+    setLoading(true);
+    setError(null);
+    try {
+      await _userRepo.addUser(id, model);
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<bool> updateUser(String id, UserModel model) async {
+    setLoading(true);
+    setError(null);
+    try {
+      await _userRepo.updateUser(id, model);
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<bool> deleteUser(String id) async {
+    setLoading(true);
+    setError(null);
+    try {
+      await _userRepo.deleteUser(id);
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
 }

@@ -34,6 +34,40 @@ class UserViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  List<UserModel> _allUsers = [];
+
+  List<UserModel> get allUsers => _allUsers;
+
+  UserModel _users;
+
+  UserModel get users => _users;
+
+  Future<void> getUserById(String id) async {
+    setLoading(true);
+    setError(null);
+    try {
+      final model = await _userRepo.getUserById(id);
+      _users = model;
+    } on Exception catch (e) {
+      setError(e.toString());
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<void> getAllUser() async {
+    setLoading(true);
+    setError(null);
+    try {
+      final model = await _userRepo.getAllUser();
+      _allUsers = model;
+    } on Exception catch (e) {
+      setError(e.toString());
+    } finally {
+      setLoading(false);
+    }
+  }
+
   Future<bool> login(String email, String password) async {
     setLoading(true);
     setError(null);
@@ -47,7 +81,7 @@ class UserViewModel extends ChangeNotifier {
     } finally {
       setLoading(false);
     }
-  } 
+  }
 
   Future<bool> register(String email, String password) async {
     setLoading(true);
@@ -133,5 +167,4 @@ class UserViewModel extends ChangeNotifier {
       setLoading(false);
     }
   }
-
 }

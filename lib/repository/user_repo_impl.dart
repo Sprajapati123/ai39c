@@ -11,14 +11,17 @@ class UserRepoImpl implements UserRepo {
   Future<void> addUser(String id, UserModel model) async {
     return await firestore.collection("users").doc(id).set(model.toMap());
   }
+
   @override
   Future<void> deleteUser(String id) async {
     return await firestore.collection("users").doc(id).delete();
   }
+
   @override
   Future<void> updateUser(String id, UserModel model) async {
     return await firestore.collection("users").doc(id).update(model.toMap());
   }
+
   @override
   Future<void> signOut() async {
     return await auth.signOut();
@@ -30,15 +33,27 @@ class UserRepoImpl implements UserRepo {
   }
 
   @override
-  Future<List<UserModel>> getAllUser() {
-    // TODO: implement getAllUser
-    throw UnimplementedError();
+  Future<List<UserModel>> getAllUser() async {
+    final user = await firestore.collection("users").get();
+
+    final List<UserModel> allUsers = [];
+
+    for (int i = 0; i < user.docs.length; i++) {
+      allUsers.add(UserModel.fromMap(user.docs[i].data()));
+    }
+    return allUsers;
   }
 
   @override
-  Future<UserModel> getUserById(String id) {
-    // TODO: implement getUserById
-    throw UnimplementedError();
+  Future<UserModel> getUserById(String id) async {
+    final user = await firestore.collection("users").doc(id).get();
+
+    final data = user.data();
+
+    if (data == null) {
+      throw Exception("unable to fetch data");
+    }
+    return UserModel.fromMap(data);
   }
 
   @override

@@ -46,7 +46,7 @@ class UserViewModel extends ChangeNotifier {
     } finally {
       setLoading(false);
     }
-  }
+  } 
 
   Future<bool> register(String email, String password) async {
     setLoading(true);

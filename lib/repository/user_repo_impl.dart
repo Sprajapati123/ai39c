@@ -8,24 +8,25 @@ class UserRepoImpl implements UserRepo {
   final firestore = FirebaseFirestore.instance;
 
   @override
-  Future<void> addUser(String id, UserModel model) {
-    // TODO: implement addUser
-    throw UnimplementedError();
+  Future<void> addUser(String id, UserModel model) async {
+    return await firestore.collection("users").doc(id).set(model.toMap());
   }
-
   @override
-  Future<void> deleteUser(String id) {
-    // TODO: implement deleteUser
-    throw UnimplementedError();
+  Future<void> deleteUser(String id) async {
+    return await firestore.collection("users").doc(id).delete();
+  }
+  @override
+  Future<void> updateUser(String id, UserModel model) async {
+    return await firestore.collection("users").doc(id).update(model.toMap());
+  }
+  @override
+  Future<void> signOut() async {
+    return await auth.signOut();
   }
 
   @override
   Future<void> forgetPassword(String email) async {
-    return
-      await
-      auth.
-      sendPasswordResetEmail
-        (email: email);
+    return await auth.sendPasswordResetEmail(email: email);
   }
 
   @override
@@ -64,17 +65,5 @@ class UserRepoImpl implements UserRepo {
       throw Exception("unable to register");
     }
     return userId;
-  }
-
-  @override
-  Future<void> signOut() {
-    // TODO: implement signOut
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<void> updateUser(String id, UserModel model) {
-    // TODO: implement updateUser
-    throw UnimplementedError();
   }
 }

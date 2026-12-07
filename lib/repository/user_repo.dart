@@ -11,4 +11,5 @@ abstract class UserRepo {
   Future<List<UserModel>> getAllUser();
   Future<UserModel> getUserById(String id);
   Future<void> addUser(String id, UserModel model);
+
 }

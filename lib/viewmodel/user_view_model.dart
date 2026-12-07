@@ -7,6 +7,19 @@ class UserViewModel extends ChangeNotifier {
 
   UserViewModel({required UserRepo userRepo}) : _userRepo = userRepo;
 
+  int _a = 10;
+  int get a => _a;
+
+  add(){
+    _a++;
+    notifyListeners();
+  }
+
+  deduct(){
+    _a--;
+    notifyListeners();
+  }
+
   bool _loading = false;
 
   bool get loading => _loading;
@@ -38,9 +51,9 @@ class UserViewModel extends ChangeNotifier {
 
   List<UserModel> get allUsers => _allUsers;
 
-  UserModel _users;
+  UserModel? _users;
 
-  UserModel get users => _users;
+  UserModel? get users => _users;
 
   Future<void> getUserById(String id) async {
     setLoading(true);

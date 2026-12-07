@@ -7,6 +7,7 @@ import 'package:ai39c/view/dashboard/dashboard_screen.dart';
 import 'package:ai39c/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -159,18 +160,24 @@ class _LoginScreenState extends State<LoginScreen> {
                         );
                         if (success) {
                           // Navigator.push(context, route)
-
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
                               builder: (context) => DashboardScreen(),
                             ),
                           );
-
                           // Navigator.pop(context);
                           //navigate garne
                         } else {
-                          //error msg dekhaune
+                          Fluttertoast.showToast(
+                            msg:  vm.error ?? "",
+                            toastLength: Toast.LENGTH_SHORT,
+                            gravity: ToastGravity.CENTER,
+                            timeInSecForIosWeb: 1,
+                            backgroundColor: Colors.red,
+                            textColor: Colors.white,
+                            fontSize: 16.0,
+                          );
                         }
                       },
                       child: Text("Sign In"),

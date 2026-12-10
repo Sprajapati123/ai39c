@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:ai39c/constants/app_images.dart';
 import 'package:ai39c/constants/colors.dart';
+import 'package:ai39c/view/authentication/forget_password_screen.dart';
+import 'package:ai39c/view/authentication/registration_screen.dart';
 import 'package:ai39c/view/authentication/widgets/social_media_card.dart';
 import 'package:ai39c/view/dashboard/dashboard_screen.dart';
 import 'package:ai39c/viewmodel/user_view_model.dart';
@@ -95,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 hint: Text("abc@gmail.com"),
                 // prefixIcon: Icon(Icons.email),
                 filled: true,
-                fillColor: pink,
+                fillColor: Colors.grey.shade50,
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.transparent),
                 ),
@@ -127,7 +129,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 filled: true,
-                fillColor: Colors.blue.shade50,
+                fillColor: Colors.grey.shade50,
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.transparent),
                   borderRadius: BorderRadius.circular(10),
@@ -138,7 +140,20 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
 
-            TextButton(onPressed: () {}, child: Text("ForgetPassword")),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ForgetPasswordScreen(),
+                    ),
+                  );
+                },
+                    child: Text("Forget Password")),
+              ],
+            ),
 
             vm.loading == true
                 ? CircularProgressIndicator()
@@ -166,7 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               builder: (context) => DashboardScreen(),
                             ),
                           );
-                       
+
                         } else {
                           Fluttertoast.showToast(
                             msg:  vm.error ?? "",
@@ -182,6 +197,16 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Text("Sign In"),
                     ),
                   ),
+
+            TextButton(onPressed: (){
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => RegistrationScreen(),
+                ),
+              );
+            },
+                child:Text("Don't have an account? Signup"))
           ],
         ),
       ),

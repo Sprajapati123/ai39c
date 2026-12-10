@@ -39,7 +39,7 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           appBarTheme: AppBarThemeData(backgroundColor: Colors.white),
         ),
-        home: RegistrationScreen(),
+        home: LoginScreen(),
       ),
     );
   }

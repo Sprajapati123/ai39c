@@ -166,8 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               builder: (context) => DashboardScreen(),
                             ),
                           );
-                          // Navigator.pop(context);
-                          //navigate garne
+                       
                         } else {
                           Fluttertoast.showToast(
                             msg:  vm.error ?? "",

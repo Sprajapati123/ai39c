@@ -1,5 +1,6 @@
 import 'package:ai39c/repository/user_repo.dart';
 import 'package:ai39c/repository/user_repo_impl.dart';
+import 'package:ai39c/view/authentication/registration_screen.dart';
 import 'package:ai39c/view/dashboard/dashboard_screen.dart';
 import 'package:ai39c/view/profile/card_screen.dart';
 import 'package:ai39c/view/authentication/login_screen.dart';
@@ -38,7 +39,7 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           appBarTheme: AppBarThemeData(backgroundColor: Colors.white),
         ),
-        home: LoginScreen(),
+        home: RegistrationScreen(),
       ),
     );
   }

@@ -1,4 +1,10 @@
+import 'dart:math';
+
+import 'package:ai39c/model/user_model.dart';
+import 'package:ai39c/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 import '../../constants/colors.dart';
 
@@ -22,6 +28,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<UserViewModel>();
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(backgroundColor: Colors.transparent),
@@ -143,7 +150,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ),
             ),
 
-            SizedBox(
+           vm.loading ?  CircularProgressIndicator() : SizedBox(
               height: 50,
               width: double.infinity,
               child: ElevatedButton(
@@ -155,6 +162,43 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   foregroundColor: Colors.white,
                 ),
                 onPressed: () async {
+                  final success = await vm.register(emailController.text, passwordController.text);
+                  if(success){
+                    final model = UserModel(id: vm.userId ?? "", name: nameController.text, contact: contactController.text, email: emailController.text);
+                    final response = await vm.addUser(vm.userId ?? "", model);
+                    if(response){
+                      Fluttertoast.showToast(
+                        msg:  "Registration success",
+                        toastLength: Toast.LENGTH_SHORT,
+                        gravity: ToastGravity.CENTER,
+                        timeInSecForIosWeb: 1,
+                        backgroundColor: Colors.red,
+                        textColor: Colors.white,
+                        fontSize: 16.0,
+                      );
+                      Navigator.pop(context);
+                    }else{
+                      Fluttertoast.showToast(
+                        msg:  vm.error ?? "",
+                        toastLength: Toast.LENGTH_SHORT,
+                        gravity: ToastGravity.CENTER,
+                        timeInSecForIosWeb: 1,
+                        backgroundColor: Colors.red,
+                        textColor: Colors.white,
+                        fontSize: 16.0,
+                      );
+                    }
+                  }else{
+                    Fluttertoast.showToast(
+                      msg:  vm.error ?? "",
+                      toastLength: Toast.LENGTH_SHORT,
+                      gravity: ToastGravity.CENTER,
+                      timeInSecForIosWeb: 1,
+                      backgroundColor: Colors.red,
+                      textColor: Colors.white,
+                      fontSize: 16.0,
+                    );
+                  }
 
                 },
                 child: Text("Sign Up"),

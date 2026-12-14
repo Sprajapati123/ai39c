@@ -5,6 +5,7 @@ import 'package:ai39c/view/dashboard/dashboard_screen.dart';
 import 'package:ai39c/view/profile/card_screen.dart';
 import 'package:ai39c/view/authentication/login_screen.dart';
 import 'package:ai39c/view/profile/profile_screen.dart';
+import 'package:ai39c/view/splash_screen.dart';
 import 'package:ai39c/viewmodel/user_view_model.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -39,7 +40,7 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           appBarTheme: AppBarThemeData(backgroundColor: Colors.white),
         ),
-        home: LoginScreen(),
+        home: SplashScreen(),
       ),
     );
   }

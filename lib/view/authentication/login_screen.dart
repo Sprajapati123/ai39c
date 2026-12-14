@@ -10,6 +10,7 @@ import 'package:ai39c/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -25,6 +26,14 @@ class _LoginScreenState extends State<LoginScreen> {
   bool checked = false;
 
   bool visibility = true;
+
+  saveData(String userId) async{
+    // Obtain shared preferences.
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    await prefs.setString('userId', userId);
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -175,6 +184,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         );
                         if (success) {
                           // Navigator.push(context, route)
+
+                          saveData(vm.userId ?? "");
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(

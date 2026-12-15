@@ -1,6 +1,8 @@
 import 'package:ai39c/view/profile/profile_screen.dart';
 import 'package:flutter/material.dart';
 
+import '../home_screen.dart';
+
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -18,32 +20,33 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton(onPressed: (){
+      floatingActionButton: FloatingActionButton(onPressed: () {
         //navigate to addproductscreen
       },
-      child: Icon(Icons.add),
+        child: Icon(Icons.add),
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
-        onTap: (index){
-         setState(() {
-           selectedIndex = index;
-           controller.jumpToPage(index);
-         });
+        onTap: (index) {
+          setState(() {
+            selectedIndex = index;
+            controller.jumpToPage(index);
+          });
         },
         showUnselectedLabels: true,
         selectedItemColor: Colors.black,
         unselectedItemColor: Colors.grey,
         items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home),label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.search),label: "Search"),
-          BottomNavigationBarItem(icon: Icon(Icons.notifications),label: "Notification"),
-          BottomNavigationBarItem(icon: Icon(Icons.person),label: "Profile"),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: "Search"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.notifications), label: "Notification"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
         ],
       ),
       body: PageView(
         physics: NeverScrollableScrollPhysics(),
-        onPageChanged: (index){
+        onPageChanged: (index) {
           setState(() {
             selectedIndex = index;
           });
@@ -51,27 +54,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         controller: controller,
         scrollDirection: Axis.horizontal,
         children: [
-          Container(
-            height: 800,
-            width: double.infinity,
-            color: Colors.red,
-            child: Text("1"),
-          ),
-
-          Container(
-            height: 800,
-            width: double.infinity,
-            color: Colors.yellow,
-            child: Text("2"),
-          ),
-
-          Container(
-            height: 800,
-            width: double.infinity,
-            color: Colors.grey,
-            child: Text("3"),
-          ),
-
+          HomeScreen(),
+          Container(),
+          Container(),
           ProfileScreen()
         ],
       ),

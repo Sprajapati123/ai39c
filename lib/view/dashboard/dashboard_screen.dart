@@ -1,3 +1,4 @@
+import 'package:ai39c/view/add_product_screen.dart';
 import 'package:ai39c/view/profile/profile_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -22,6 +23,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Scaffold(
       floatingActionButton: FloatingActionButton(onPressed: () {
         //navigate to addproductscreen
+        Navigator.push(context, MaterialPageRoute(builder: (context) => AddProductScreen(),));
       },
         child: Icon(Icons.add),
       ),

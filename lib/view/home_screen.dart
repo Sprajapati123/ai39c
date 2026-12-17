@@ -91,11 +91,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           title: Text(
-                            fruits[i],
+                            vm.allProduct![i].name,
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
-
-                          subtitle: Text("This is subtitle"),
+                          subtitle: Text(vm.allProduct![i].description),
                           trailing: Icon(Icons.more_horiz_sharp),
                         ),
                         Image.asset("assets/images/apple.png"),
